@@ -4,12 +4,14 @@
 
 // Movement validation and resource adjustments without structures
 
+// ---------------------------------------------------------------------------
 // Vertical connections (stairs and lifts).
 // building.txt draws these at the edges of the map and loadBuildingMap() has
 // no output for them, so they are stored here as fixed tables.
 // Every link is listed in BOTH directions, so one comparison per row is enough.
 // Each row of VERTICAL_LINKS = { fromFloor, fromRoom, toFloor, toRoom } (1-based)
 // VERTICAL_TYPES[i] holds the connection type of row i (parallel array).
+// ---------------------------------------------------------------------------
 
 const int NUM_VERTICAL_LINKS = 20;
 
