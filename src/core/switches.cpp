@@ -1,67 +1,67 @@
 #include "switches.h"
 #include "util.h"
 #include "physics.h"
-#include <iostream>
-using namespace std;
 
 // Door lock mechanics, lifts, and cabinet verification without structures
+
+// Returns true if 'floor' is one of the floors that Lift 1 serves (1 or 2)
+bool isLift1Floor(int floor) {
+    return (floor == 1 || floor == 2);
+}
+
+// Returns true if 'floor' is one of the floors that Lift 2 serves (2, 4 or 5)
+bool isLift2Floor(int floor) {
+    return (floor == 2 || floor == 4 || floor == 5);
+}
+
+// Lift 1 works unconditionally between Floors 1 and 2
 bool canUseLift1(int fromFloor, int toFloor) {
-    if (fromFloor != toFloor && ((fromFloor == 1 || fromFloor == 2) && (toFloor == 1 || toFloor == 2))) {
-        return 1;
+    if (fromFloor == toFloor) {
+        return false;
     }
-    else {
-        return 0;
-    }
+    return (isLift1Floor(fromFloor) && isLift1Floor(toFloor));
 }
+
+// Lift 2 needs valid stops AND (repaired OR at least one emergency trip left)
 bool canUseLift2(int fromFloor, int toFloor, bool lift2Operational, int emergencyTripsLeft) {
-    bool floors_valid;
-    if (fromFloor != toFloor && ((fromFloor == 2 || fromFloor == 4 || fromFloor == 5) && (toFloor == 2 || toFloor == 4 || toFloor == 5))) {
-        floors_valid = 1;
-    }
-    else {
-        floors_valid = 0;
-    }
-    bool operational_Or_TripsLeft;
-    if (lift2Operational || emergencyTripsLeft) {
-        operational_Or_TripsLeft = 1;
-    }
-    else {
-        operational_Or_TripsLeft = 0;
-    }
-    if (floors_valid && operational_Or_TripsLeft) {
-        return 1;
-    }
-    else {
-        return 0;
-    }
+    bool floorsValid = (fromFloor != toFloor) &&
+                       isLift2Floor(fromFloor) && isLift2Floor(toFloor);
+
+    bool hasPower = lift2Operational || (emergencyTripsLeft > 0);
+
+    return (floorsValid && hasPower);
 }
+
+// The locked door F3-R1 <-> F3-R2 opens only with the Master Key
 bool unlockFloor3Door(const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount) {
-    return (hasItem(inventory, inventoryCount, '<'));
+    return hasItem(inventory, inventoryCount, ENT_MASTER_KEY);
 }
-bool installFuseControlPanel(char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, bool objectives[NUM_OBJECTIVES], int& score) {
-    if (hasItem(inventory, inventoryCount, '*')) {
-        removeItem(inventory, inventoryCount, '*');
-        objectives[OBJ_FUSE_INSTALLED] = 1;
-        if (objectives[OBJ_LIFT_PASS] == 1) {
-            objectives[OBJ_LIFT2_ACTIVE] = 1;
-        }
-        applyScoreDelta(score, 20);
-        return 1;
+
+// Installs the Fuse at the Control Panel. The caller checks the player is in F3-R4.
+bool installFuseControlPanel(char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,
+                             bool objectives[NUM_OBJECTIVES], int& score) {
+    if (!hasItem(inventory, inventoryCount, ENT_FUSE)) {
+        return false;
     }
-    else {
-        return 0;
+
+    removeItem(inventory, inventoryCount, ENT_FUSE);
+    objectives[OBJ_FUSE_INSTALLED] = true;
+    applyScoreDelta(score, SCORE_INSTALL_FUSE);
+
+    // Normal Lift 2 operation needs both the Fuse and the Lift Pass
+    if (objectives[OBJ_LIFT_PASS]) {
+        objectives[OBJ_LIFT2_ACTIVE] = true;
     }
+    return true;
 }
+
+// The cabinet opens only after all three clues are found AND the code is exactly "427"
 bool verifyCabinetCode(const char* enteredCode, const bool objectives[NUM_OBJECTIVES]) {
-    if (enteredCode != nullptr) {
-        if (objectives[1] == 1 && objectives[2] == 1 && objectives[3] == 1) {
-            if (stringEquals(enteredCode, "427")) {
-                return 1;
-            }
-        }
+    if (enteredCode == nullptr) {
+        return false;
     }
-    else {
-        return 0;
+    if (!objectives[OBJ_CLUE_4] || !objectives[OBJ_CLUE_2] || !objectives[OBJ_CLUE_7]) {
+        return false;
     }
-    return 0;
+    return stringEquals(enteredCode, "427");
 }
