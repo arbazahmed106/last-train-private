@@ -68,7 +68,6 @@ bool validateStartingRoom(int startFloor, int startRoom,
             return true;
         }
     }
-
     return false;
 }
 
