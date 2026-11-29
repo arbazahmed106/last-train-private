@@ -247,7 +247,7 @@ else {
 
                             for (int i = 0; i < NUM_OBJECTIVES; i++) {
                                 objectives[i] = false;
-}
+                                }
                             string line;
 
                             while (getline(file, line)) {
