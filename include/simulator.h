@@ -44,4 +44,7 @@ bool handleUnlockCabinetCommand(const char* code, int currentFloor, int currentR
 
 bool checkEndConditions(int energy, int time, const bool objectives[NUM_OBJECTIVES]);
 
+// Converts a room code such as "F3-R2" into floor 3 and room 2 (used by main too)
+bool parseRoomCode(const char* text, int& floor, int& room);
+
 #endif // SIMULATOR_H

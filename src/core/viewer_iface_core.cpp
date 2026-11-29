@@ -30,8 +30,8 @@ void renderRoomDetails(int floor, int room,
                        int entityCount){
 
     cout << "===== ROOM DETAILS =====" << endl;
-    cout << "Floor: " << floor + 1 << endl;
-    cout << "Room: " << room + 1 << endl;
+    cout << "Floor: " << floor << endl;
+    cout << "Room: " << room << endl;
 
   if (entityCount == 0) {
     cout << "No entities in this room." << endl;
@@ -40,49 +40,49 @@ void renderRoomDetails(int floor, int room,
     cout << "Entities in Room:" << endl;
 
     for (int i = 0; i < entityCount; i++) {
-       if (roomEntities[floor][room][i] == ENT_MASTER_KEY) {
+       if (roomEntities[floor - 1][room - 1][i] == ENT_MASTER_KEY) {
         cout << "Master Key" << endl;
         }
-       else if (roomEntities[floor][room][i] == ENT_CLUE_4) {
+       else if (roomEntities[floor - 1][room - 1][i] == ENT_CLUE_4) {
         cout << "Clue 4" << endl;
         }
-         else if (roomEntities[floor][room][i] == ENT_CLUE_2) {
+         else if (roomEntities[floor - 1][room - 1][i] == ENT_CLUE_2) {
         cout << "Clue 2" << endl;
         }
-       else if (roomEntities[floor][room][i] == ENT_CLUE_7) {
+       else if (roomEntities[floor - 1][room - 1][i] == ENT_CLUE_7) {
         cout << "Clue 7" << endl;
         }
-       else if (roomEntities[floor][room][i] == ENT_EMERGENCY_TOOLKIT) {
+       else if (roomEntities[floor - 1][room - 1][i] == ENT_EMERGENCY_TOOLKIT) {
         cout << "Emergency Toolkit" << endl;
         }
-       else if (roomEntities[floor][room][i] == ENT_ENERGY_PACK) {
+       else if (roomEntities[floor - 1][room - 1][i] == ENT_ENERGY_PACK) {
         cout << "Energy Pack" << endl;
         }
-       else if (roomEntities[floor][room][i] == ENT_OBSERVATION_TOKEN) {
+       else if (roomEntities[floor - 1][room - 1][i] == ENT_OBSERVATION_TOKEN) {
         cout << "Observation Token" << endl;
         }
-       else if (roomEntities[floor][room][i] == ENT_CABINET_TRAIN_KEY) {
+       else if (roomEntities[floor - 1][room - 1][i] == ENT_CABINET_TRAIN_KEY) {
         cout << "Cabinet / Train Key" << endl;
         }
-       else if (roomEntities[floor][room][i] == ENT_PASSENGER) {
+       else if (roomEntities[floor - 1][room - 1][i] == ENT_PASSENGER) {
         cout << "Passenger" << endl;
         }
-       else if (roomEntities[floor][room][i] == ENT_CAT) {
+       else if (roomEntities[floor - 1][room - 1][i] == ENT_CAT) {
         cout << "Cat" << endl;
         }
-       else if (roomEntities[floor][room][i] == ENT_FUSE) {
+       else if (roomEntities[floor - 1][room - 1][i] == ENT_FUSE) {
         cout << "Fuse" << endl;
         }
-       else if (roomEntities[floor][room][i] == ENT_LIFT_PASS) {
+       else if (roomEntities[floor - 1][room - 1][i] == ENT_LIFT_PASS) {
         cout << "Lift Pass" << endl;
        }
-        else if (roomEntities[floor][room][i] == ENT_CONTROL_PANEL) {
+        else if (roomEntities[floor - 1][room - 1][i] == ENT_CONTROL_PANEL) {
         cout << "Control Panel" << endl;   }
-        else if (roomEntities[floor][room][i] == ENT_MEDICAL_KIT) {
+        else if (roomEntities[floor - 1][room - 1][i] == ENT_MEDICAL_KIT) {
         cout << "Medical Kit" << endl;   }
-        else if (roomEntities[floor][room][i] == ENT_EMERGENCY_CARD) {
+        else if (roomEntities[floor - 1][room - 1][i] == ENT_EMERGENCY_CARD) {
         cout << "Emergency Access Card" << endl;   }
-        else if (roomEntities[floor][room][i] == ENT_CAT_CARRIER) {
+        else if (roomEntities[floor - 1][room - 1][i] == ENT_CAT_CARRIER) {
         cout << "Cat Carrier" << endl;   }
         else {
         cout << "Unknown entity" << endl;}
@@ -99,7 +99,7 @@ void renderAsciiBuilding(int playerFloor, int playerRoom) {
     cout << "Floor " << f + 1 << ": ";
 
     for (int r = 0; r < ROOMS_PER_FLOOR; r++) {
-        if (f == playerFloor && r == playerRoom) {
+        if (f + 1 == playerFloor && r + 1 == playerRoom) {
         cout << "[YOU] "; 
         } else {
         cout << "[R" << r + 1 << "] ";

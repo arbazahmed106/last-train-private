@@ -48,23 +48,28 @@ const char* getEntityName(char entitySymbol){
 bool validateStartingRoom(int startFloor, int startRoom,
                           const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1]) {
 
-    if (startFloor < 0 || startFloor >= NUM_FLOORS)
+    // startFloor and startRoom are room numbers (1-based), e.g. F3-R2 = 3, 2.
+    // Convert them to array indexes (0-based) before using the array.
+    int floorIndex = startFloor - 1;
+    int roomIndex = startRoom - 1;
+
+    if (floorIndex < 0 || floorIndex >= NUM_FLOORS)
      return false;
-    if (startRoom < 0 || startRoom >= ROOMS_PER_FLOOR)
+    if (roomIndex < 0 || roomIndex >= ROOMS_PER_FLOOR)
      return false;
 
-    if (startRoom > 0) {
-        if (horizontalConn[startFloor][startRoom - 1] == 'D' ||
-            horizontalConn[startFloor][startRoom - 1] == 'W' ||
-            horizontalConn[startFloor][startRoom - 1] == 'L') {
+    if (roomIndex > 0) {
+        if (horizontalConn[floorIndex][roomIndex - 1] == 'D' ||
+            horizontalConn[floorIndex][roomIndex - 1] == 'W' ||
+            horizontalConn[floorIndex][roomIndex - 1] == 'L') {
             return true;
         }
     }
 
-    if (startRoom < ROOMS_PER_FLOOR - 1) {
-        if (horizontalConn[startFloor][startRoom] == 'D' ||
-            horizontalConn[startFloor][startRoom] == 'W' ||
-            horizontalConn[startFloor][startRoom] == 'L') {
+    if (roomIndex < ROOMS_PER_FLOOR - 1) {
+        if (horizontalConn[floorIndex][roomIndex] == 'D' ||
+            horizontalConn[floorIndex][roomIndex] == 'W' ||
+            horizontalConn[floorIndex][roomIndex] == 'L') {
             return true;
         }
     }
