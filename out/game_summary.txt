@@ -1,0 +1,63 @@
+THE LAST TRAIN - GAME SUMMARY
+Final Score: 320
+Remaining Energy: 23
+Remaining Time: 14
+Objectives Status:
+Objective 1: Completed
+Objective 2: Completed
+Objective 3: Completed
+Objective 4: Completed
+Objective 5: Completed
+Objective 6: Completed
+Objective 7: Completed
+Objective 8: Completed
+Objective 9: Completed
+Objective 10: Completed
+Objective 11: Completed
+Objective 12: Not Completed
+Objective 13: Not Completed
+Objective 14: Completed
+Objective 15: Completed
+Objective 16: Not Completed
+
+Game Result: VICTORY
+
+=== SESSION AUDIT (38 commands) ===
+1. collect key  -> OK  | Energy=99 Time=49 Score=10
+2. move F1-R1  -> OK  | Energy=96 Time=47 Score=10
+3. move F2-R1  -> OK  | Energy=94 Time=46 Score=10
+4. move F3-R1  -> OK  | Energy=92 Time=45 Score=10
+5. move F3-R2  -> OK  | Energy=90 Time=44 Score=10
+6. inspect  -> OK  | Energy=89 Time=43 Score=20
+7. collect fuse  -> OK  | Energy=88 Time=42 Score=20
+8. move F3-R3  -> OK  | Energy=85 Time=40 Score=20
+9. move F3-R4  -> OK  | Energy=83 Time=39 Score=20
+10. use fuse  -> OK  | Energy=82 Time=38 Score=40
+11. collect pass  -> OK  | Energy=81 Time=37 Score=60
+12. move F3-R3  -> OK  | Energy=79 Time=36 Score=60
+13. move F3-R2  -> OK  | Energy=76 Time=34 Score=60
+14. move F3-R1  -> OK  | Energy=74 Time=33 Score=60
+15. move F2-R1  -> OK  | Energy=72 Time=32 Score=60
+16. move F1-R1  -> OK  | Energy=70 Time=31 Score=60
+17. move F1-R2  -> OK  | Energy=67 Time=29 Score=60
+18. move F2-R3  -> OK  | Energy=63 Time=26 Score=60
+19. move F2-R4  -> OK  | Energy=61 Time=25 Score=60
+20. move F4-R4  -> OK  | Energy=57 Time=22 Score=60
+21. move F4-R3  -> OK  | Energy=55 Time=21 Score=60
+22. inspect  -> OK  | Energy=54 Time=20 Score=70
+23. move F4-R4  -> OK  | Energy=52 Time=19 Score=70
+24. move F5-R4  -> OK  | Energy=48 Time=16 Score=70
+25. collect token  -> OK  | Energy=47 Time=30 Score=70
+26. move F5-R3  -> OK  | Energy=44 Time=28 Score=70
+27. move F5-R2  -> OK  | Energy=42 Time=27 Score=70
+28. move F5-R1  -> OK  | Energy=40 Time=26 Score=70
+29. inspect  -> OK  | Energy=39 Time=25 Score=80
+30. unlock 427  -> OK  | Energy=38 Time=24 Score=120
+31. move F4-R1  -> OK  | Energy=36 Time=23 Score=120
+32. move F4-R2  -> OK  | Energy=33 Time=21 Score=120
+33. collect kit  -> OK  | Energy=32 Time=20 Score=120
+34. move F4-R1  -> OK  | Energy=29 Time=18 Score=120
+35. use kit  -> OK  | Energy=28 Time=17 Score=220
+36. move F5-R1  -> OK  | Energy=26 Time=16 Score=220
+37. move F5-R2  -> OK  | Energy=24 Time=15 Score=220
+38. board  -> OK  | Energy=23 Time=14 Score=320
