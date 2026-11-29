@@ -220,12 +220,11 @@ void recordHistory(char** historyText, int** historyStats, int& historyCount,
 }
 
 // Adds the session audit to the end of the summary file
-void appendSessionAudit(const char* filename, char** historyText, int** historyStats,
+bool appendSessionAudit(const char* filename, char** historyText, int** historyStats,
                         int historyCount) {
     ofstream out(filename, ios::app);
     if (!out) {
-        cout << "Warning: could not add the session audit to " << filename << "\n";
-        return;
+        return false;                            // e.g. the out folder does not exist
     }
     out << "\n=== SESSION AUDIT (" << historyCount << " commands) ===\n";
     for (int i = 0; i < historyCount; i++) {
@@ -236,6 +235,7 @@ void appendSessionAudit(const char* filename, char** historyText, int** historyS
             << " Score=" << historyStats[i][3] << "\n";
     }
     out.close();
+    return true;
 }
 
 // Releases every line, then the arrays of pointers themselves
@@ -759,8 +759,12 @@ void runSimulation(int& playerFloor, int& playerRoom,
         renderObjectivesChecklist(objectives);
 
         writeGameSummaryReport(SUMMARY_FILE, score, energy, time, objectives, victory);
-        appendSessionAudit(SUMMARY_FILE, historyText, historyStats, historyCount);
-        cout << "Summary written to " << SUMMARY_FILE << "\n";
+        if (appendSessionAudit(SUMMARY_FILE, historyText, historyStats, historyCount)) {
+            cout << "Summary written to " << SUMMARY_FILE << "\n";
+        }
+        else {
+            cout << "Could not write " << SUMMARY_FILE << ". Does the out folder exist?\n";
+        }
     }
 
     freeHistory(historyText, historyStats, historyCount);
