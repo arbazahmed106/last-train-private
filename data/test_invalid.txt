@@ -1,0 +1,26 @@
+7
+2
+1
+F9-R9
+hello
+F1-R1
+move F1-R3
+move F3-R1
+move F2-R1
+move F3-R1
+move F3-R2
+collect fuse
+collect cat
+use fuse
+unlock 427
+dance
+move
+collect
+use kit
+move F4-R4
+save
+move F2-R1
+load
+objectives
+map
+quit

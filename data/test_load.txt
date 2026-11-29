@@ -1,0 +1,19 @@
+2
+move F4-R3
+inspect
+move F4-R4
+move F5-R4
+collect token
+move F5-R3
+move F5-R2
+move F5-R1
+inspect
+unlock 427
+move F4-R1
+move F4-R2
+collect kit
+move F4-R1
+use kit
+move F5-R1
+move F5-R2
+board

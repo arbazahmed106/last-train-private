@@ -1,0 +1,24 @@
+1
+F1-R2
+collect key
+move F1-R1
+move F2-R1
+move F3-R1
+move F3-R2
+inspect
+collect fuse
+move F3-R3
+move F3-R4
+use fuse
+collect pass
+move F3-R3
+move F3-R2
+move F3-R1
+move F2-R1
+move F1-R1
+move F1-R2
+move F2-R3
+move F2-R4
+move F4-R4
+save
+quit
